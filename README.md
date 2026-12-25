@@ -30,3 +30,10 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```bash
 pytest -q
 ```
+## 持续集成与交付核对
+
+[GitHub Actions 工作流](.github/workflows/ci.yml) 在推送、拉取请求和手动触发时运行。打开仓库 Actions → Test and build，核对最新提交对应的两项结果。
+
+- `test` 使用 Python 3.11 编译检查并执行一期和二期测试。
+- `docker-build` 校验 Compose 配置，构建并启动 API，等待健康检查通过，再访问 `/health`。仅在 CI 临时环境中清理测试卷。
+- 提交验收时保留最新提交链接和对应的 Actions 运行链接。
