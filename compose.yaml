@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      QINGHE_DB: /app/data/qinghe.db
+    volumes:
+      - qinghe_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  # 定时任务可选启用；先执行 POST /api/bootstrap，查出数据集及方案版本ID
+  scheduler:
+    build: .
+    command: ["python", "-m", "scripts.scheduler"]
+    profiles: ["scheduled"]
+    environment:
+      QINGHE_DB: /app/data/qinghe.db
+      SCHEDULE_DATASET_ID: ${SCHEDULE_DATASET_ID:-4}
+      SCHEDULE_VERSION_ID: ${SCHEDULE_VERSION_ID:-1}
+      SCHEDULE_INTERVAL_SECONDS: ${SCHEDULE_INTERVAL_SECONDS:-21600}
+    volumes:
+      - qinghe_data:/app/data
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  qinghe_data:

@@ -1,0 +1,6 @@
+__pycache__
+.pytest_cache
+.git
+*.db
+*.docx
+phase1/.pytest_cache
