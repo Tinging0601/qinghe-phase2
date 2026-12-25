@@ -3,3 +3,14 @@ __pycache__/
 *.pyc
 *.db
 .env
+
+venv/
+.venv/
+.idea/
+.vscode/
+.env.*
+!.env.example
+*.db-shm
+*.db-wal
+*.db-journal
+/uv/uv.toml

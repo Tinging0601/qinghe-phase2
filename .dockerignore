@@ -4,3 +4,11 @@ __pycache__
 *.db
 *.docx
 phase1/.pytest_cache
+
+venv
+.venv
+.idea
+.vscode
+.env*
+uv/uv.toml
+*.db-*
